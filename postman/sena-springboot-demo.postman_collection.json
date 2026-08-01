@@ -1,0 +1,110 @@
+{
+  "info": {
+    "_postman_id": "8f2e0f56-9b3c-4d7a-8a5f-2c1e0d3a6b42",
+    "name": "SENA-SPRINGBOOT-DEMO",
+    "description": "Colección de la API REST SENA-SPRINGBOOT-DEMO by GatroxM.dev. Endpoints CRUD sobre /api/proyectos.\n\nConfigura antes la variable de entorno baseUrl = http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "proyectoId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Listar proyectos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/proyectos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "proyectos"]
+        },
+        "description": "Consulta todos los proyectos registrados."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Consultar proyecto por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/proyectos/{{proyectoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "proyectos", "{{proyectoId}}"]
+        },
+        "description": "Consulta un proyecto por su id. Si no existe responde 404."
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Crear proyecto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"App de Pedidos\",\n  \"descripcion\": \"Aplicación para la gestión de pedidos y domicilios.\",\n  \"tecnologia\": \"Java, Spring Boot, SQL Server\",\n  \"estado\": \"EN DESARROLLO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/proyectos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "proyectos"]
+        },
+        "description": "Crea un nuevo proyecto. Responde 201 Created."
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Actualizar proyecto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"App de Pedidos\",\n  \"descripcion\": \"Aplicación actualizada para la gestión de pedidos y domicilios.\",\n  \"tecnologia\": \"Java, Spring Boot, SQL Server\",\n  \"estado\": \"EN PRUEBAS\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/proyectos/{{proyectoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "proyectos", "{{proyectoId}}"]
+        },
+        "description": "Actualiza los datos de un proyecto existente. Si no existe responde 404."
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Eliminar proyecto",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/proyectos/{{proyectoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "proyectos", "{{proyectoId}}"]
+        },
+        "description": "Elimina un proyecto por su id. Responde 204 No Content."
+      },
+      "response": []
+    }
+  ]
+}
